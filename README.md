@@ -43,6 +43,20 @@ A small Pulumi TypeScript program that deploys nginx to an existing Kubernetes c
 
 The program doesn't create a cluster. It reads a `kubeconfig` output from another Pulumi stack, named by the `cargo` config key (`demo/cargo/lotctl` in `Pulumi.dev.yaml`), and uses it for an explicit Kubernetes provider.
 
+## Configuration
+
+The program reads these optional stack config values:
+
+| Key | Default | Purpose |
+| --- | --- | --- |
+| `kubecon-challenge:cargo` | (required) | Stack that exports the `kubeconfig` output |
+| `kubecon-challenge:replicas` | `3` | Number of nginx pod replicas |
+| `kubecon-challenge:image` | `nginx:1.30.8-alpine` | nginx container image |
+
+For example: `pulumi config set replicas 5`.
+
+The Deployment sets CPU and memory requests and limits, plus readiness and liveness probes. A `PodDisruptionBudget` keeps at least one pod available during node drains. Run `npm run lint` to type-check the program.
+
 ## Running it yourself
 
 If you have your own cluster stack that exports a `kubeconfig` output:
